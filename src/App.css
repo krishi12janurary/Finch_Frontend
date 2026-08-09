@@ -1,0 +1,32 @@
+body{
+  background-color: peru;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+
+
+}
+
+.header{
+  background-color: wheat;
+  width: 214vh;
+  height: 20vh;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 25px;
+  position: fixed;
+  
+
+}
+.footer{
+  background-color: wheat;
+  width: 214vh;
+  height: 20vh;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 25px;
+  position:fixed;
+  
+
+
+}
