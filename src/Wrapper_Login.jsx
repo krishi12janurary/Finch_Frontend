@@ -7,7 +7,7 @@ function Wrapper_Login({children}){
     useEffect(() =>{
         async function Is_LoggedIn(){
             try{
-                const response = await fetch("http://192.168.1.4:5000/user/account_holder",{
+                const response = await fetch("http://localhost:5000/user/account_holder",{
                     method:"GET",
                     
                     credentials:"include",

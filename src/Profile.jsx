@@ -425,7 +425,7 @@ function Profile(){
     useEffect(() =>{
       async function GetStatus(){
         try{
-          const response = await fetch("http://192.168.1.4:5000/user/check_active_or_inactive_status",{
+          const response = await fetch("http://localhost:5000/user/check_active_or_inactive_status",{
             method:"GET",
             credentials:"include"
           })
@@ -469,7 +469,7 @@ function Profile(){
     useEffect(() => {
     async function fetchDashboard() {
       try {
-        const response = await fetch("http://192.168.1.4:5000/user/dashboard", {
+        const response = await fetch("http://localhost:5000/user/dashboard", {
           method: "GET",
           credentials: "include"
         });
@@ -499,7 +499,7 @@ function Profile(){
       if (updated_pass !== confirm_pass ){
         setmessage("Passkey are invalid")
       }
-      const response = await fetch("http://192.168.1.4:5000/user/create_app_password",{
+      const response = await fetch("http://localhost:5000/user/create_app_password",{
         method:"PUT",
         headers:{'Content-Type':"application/json"},
         credentials:"include",

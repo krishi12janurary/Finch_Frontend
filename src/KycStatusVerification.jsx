@@ -9,7 +9,7 @@ function KycStatusVerification(){
     useEffect(() =>{
         async function AccountCreationFacilitation(){
             try{
-                const response = await fetch("http://192.168.1.4:5000/user/account_creation",{
+                const response = await fetch("http://localhost:5000/user/account_creation",{
                     method:"GET",
                     credentials:"include"
                 })
@@ -43,7 +43,7 @@ function KycStatusVerification(){
         async function KycVerification(){
             try{
     
-                const response = await fetch("http://192.168.1.4:5000/request_to_bank_app_by/my_fintech_app",{
+                const response = await fetch("http://localhost:5000/request_to_bank_app_by/my_fintech_app",{
                 method:"POST",
                 credentials:"include"
                 })

@@ -10,7 +10,7 @@ function PortfolioAnalysis(){
     useEffect(() =>{
         async function CreatingPieChart(){
             try{
-            const response = await fetch("http://192.168.1.4:5000/user/get_sector_name",{
+            const response = await fetch("http://localhost:5000/user/get_sector_name",{
                 method:"POST",
                 credentials:"include"
 

@@ -14,7 +14,7 @@ function InvestmentsReturnCalculator() {
     useEffect(() => {
         async function Validate_Demat_Exists() {
             try {
-                const response = await fetch("http://192.168.1.4:5000/user/check_demat_exists", {
+                const response = await fetch("http://localhost:5000/user/check_demat_exists", {
                     method: "GET",
                     credentials: "include"
                 })
@@ -36,7 +36,7 @@ function InvestmentsReturnCalculator() {
     useEffect(() => {
         async function View_Investments() {
             try {
-                const response = await fetch("http://192.168.1.4:5000/user/investment_portfolio", {
+                const response = await fetch("http://localhost:5000/user/investment_portfolio", {
                     method: "GET",
                     credentials: "include"
                 })
@@ -64,7 +64,7 @@ function InvestmentsReturnCalculator() {
                 setmessage("Data is emtpy!")
                 return;
             }
-            const response = await fetch("http://192.168.1.4:5000/user/select_the_company", {
+            const response = await fetch("http://localhost:5000/user/select_the_company", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

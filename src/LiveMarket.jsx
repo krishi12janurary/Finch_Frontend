@@ -595,7 +595,7 @@ function LiveMarket(){
     useEffect(() =>{
         async function Validate_Demat_Exists(){
             try{
-                const response = await fetch("http://192.168.1.4:5000/user/check_demat_exists",{
+                const response = await fetch("http://localhost:5000/user/check_demat_exists",{
                     method:"GET",
                     credentials:"include"
                 })
@@ -623,7 +623,7 @@ function LiveMarket(){
         async function LiveMarketUpdates(){
              try{
               
-              const socket = io("http://192.168.1.4:5000",{
+              const socket = io("http://localhost:5000",{
                   withCredentials:true
               })
               socketRef.current = socket
@@ -658,7 +658,7 @@ function LiveMarket(){
                   if (!company || !timeframe){
                       setmessage("Data is emtpy!")
                   }
-                  const response = await fetch("http://192.168.1.4:5000/user/select_the_company",{
+                  const response = await fetch("http://localhost:5000/user/select_the_company",{
                       method:"POST",
                       headers:{"Content-Type":"application/json"},
                       credentials:"include",
@@ -710,7 +710,7 @@ function LiveMarket(){
               event.preventDefault();
               try{
                   if(type === 'Buy'){
-                      const response = await fetch("http://192.168.1.4:5000/user/Buy_Stock",{
+                      const response = await fetch("http://localhost:5000/user/Buy_Stock",{
                       method:"POST",
                       headers:{"Content-Type":"application/json"},
                       credentials:"include",
@@ -729,7 +729,7 @@ function LiveMarket(){
                       }
                   }
                   else if(type  === 'Sell'){
-                      const response = await fetch("http://192.168.1.4:5000/user/Buy_Stock",{
+                      const response = await fetch("http://localhost:5000/user/Buy_Stock",{
                           method:"POST",
                           headers:{"Content-Type":"application/json"},
                           credentials:"include",
@@ -763,7 +763,7 @@ function LiveMarket(){
           async function List_of_Company(){
             setLoadingCompanies(true)
             try{
-                const ListOfCompany = await fetch("http://192.168.1.4:5000/user/fetching_company_list",{
+                const ListOfCompany = await fetch("http://localhost:5000/user/fetching_company_list",{
                     method:"GET",
                     credentials:"include"
                 })
@@ -801,7 +801,7 @@ function LiveMarket(){
         event.preventDefault();
         setCheckingDetails(true)
         try{
-            const response = await fetch("http://192.168.1.4:5000/user/create_demat_acc",{
+            const response = await fetch("http://localhost:5000/user/create_demat_acc",{
                 method:"POST",
                 credentials:"include"
 
@@ -866,7 +866,7 @@ function LiveMarket(){
                     return
                 }
                 
-                const response = await fetch("http://192.168.1.4:5000/user/new_demat_record",{
+                const response = await fetch("http://localhost:5000/user/new_demat_record",{
                     method:"POST",
                     headers:{"Content-Type":"application/json"},
                     credentials:"include",

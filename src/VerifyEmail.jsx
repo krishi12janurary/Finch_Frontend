@@ -15,7 +15,7 @@ function VerifyEmail(){
                 if (!token){
                     setmessage("Invalid verification link")
                 }
-                const response = await fetch(`http://192.168.1.4:5000/user/verify_email/${token}`,{// here we are fetching by connecting to the network becuase the user made request from the phone and the app is not running on server through which the repsonse will be sent and the token which we will recieve is from the phone not from the same network so if we sue localhost the otken is none and we will see blank to the token is getting from the phone so we are saying this is my comuter network ip address go there and send the token on this prt 5173 than that token will be sent to backend and get cerified.
+                const response = await fetch(`http://localhost:5000/user/verify_email/${token}`,{// here we are fetching by connecting to the network becuase the user made request from the phone and the app is not running on server through which the repsonse will be sent and the token which we will recieve is from the phone not from the same network so if we sue localhost the otken is none and we will see blank to the token is getting from the phone so we are saying this is my comuter network ip address go there and send the token on this prt 5173 than that token will be sent to backend and get cerified.
                     method:'GET',
                     
                     headers:{'Content-Type':'application/json'}

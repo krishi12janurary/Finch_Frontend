@@ -44,7 +44,7 @@ function Welcome() {
   useEffect(() => {
     async function verifyOTP() {
       try {
-        const response = await fetch("http://192.168.1.4:5000/user/otp_verification", {
+        const response = await fetch("http://localhost:5000/user/otp_verification", {
           method: "GET",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
@@ -92,7 +92,7 @@ function Welcome() {
   async function sendOTP(event) {
     event.preventDefault();
     try {
-      const response = await fetch("http://192.168.1.4:5000/user/otp_authentication", {
+      const response = await fetch("http://localhost:5000/user/otp_authentication", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

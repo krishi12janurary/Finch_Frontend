@@ -10,7 +10,7 @@ function ProtectedRoute({children}){
     useEffect(() =>{
       const AccountDataFetch = async () =>{
         try{
-          const response = await fetch("http://192.168.1.4:5000/user/account_holder",{
+          const response = await fetch("http://localhost:5000/user/account_holder",{
           method:"GET",
           credentials:"include"
           });

@@ -94,7 +94,7 @@ function Account() {
   useEffect(() => {
     const fetchAccountData = async () => {
       try {
-        const response_back = await fetch("http://192.168.1.4:5000/user/account_holder", {
+        const response_back = await fetch("http://localhost:5000/user/account_holder", {
           method: "GET",
           credentials: "include"
         });
@@ -141,7 +141,7 @@ function Account() {
       event.preventDefault();
       
       try{
-        const response = await fetch("http://192.168.1.4:5000/user/useradditional/info",{
+        const response = await fetch("http://localhost:5000/user/useradditional/info",{
           method:"POST",
           credentials:"include",
           headers:{"Content-Type":"application/json"},
@@ -193,7 +193,7 @@ function Account() {
         setmessage("Document are essential to attach");
       }
       const response = await axios.post(
-        "http://192.168.1.4:5000/user/kyc_submit",
+        "http://localhost:5000/user/kyc_submit",
         form_data,
         { withCredentials: true }
       );

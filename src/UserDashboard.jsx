@@ -536,7 +536,7 @@ function UserDashboard() {
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const response = await fetch("http://192.168.1.4:5000/user/dashboard", {
+        const response = await fetch("http://localhost:5000/user/dashboard", {
           method: "GET",
           credentials: "include"
         });

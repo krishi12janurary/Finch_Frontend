@@ -17,7 +17,7 @@ function AdminRoute(){
         async function KycVerified(kyc_id){
             
             try{
-                const response = await fetch(`http://192.168.1.4:5000/user/kyc_verfying/${kyc_id}`,{
+                const response = await fetch(`http://localhost:5000/user/kyc_verfying/${kyc_id}`,{
                     method:"POST",
                     headers:{"Content-Type":"application/json"},
                     credentials:"include"
@@ -46,7 +46,7 @@ function AdminRoute(){
         async function kyc_pending_list(){
             
                 try{
-                    const response = await fetch("http://192.168.1.4:5000/user/pending_kyc_list/records",{
+                    const response = await fetch("http://localhost:5000/user/pending_kyc_list/records",{
                         method:"GET",
                         credentials:"include"
                     })
@@ -76,7 +76,7 @@ function AdminRoute(){
         async function approved_kyc_list(){
             
             try{
-                const response = await fetch("http://192.168.1.4:5000/user/approved_user_list",{
+                const response = await fetch("http://localhost:5000/user/approved_user_list",{
                     method:"GET",
                     credentials:"include"
                 })
@@ -100,7 +100,7 @@ function AdminRoute(){
             async function User_Records(){
                 
                 try{
-                    const response = await fetch("http://192.168.1.4:5000/fetching_user_logged_in_users/by_admin_only",{
+                    const response = await fetch("http://localhost:5000/fetching_user_logged_in_users/by_admin_only",{
                         method:"GET",
                         credentials:"include"
                     })

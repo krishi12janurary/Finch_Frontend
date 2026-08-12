@@ -18,7 +18,7 @@ function Dashboard() {
   const [Balance, setBalance] = useState("");
   const [Status, setStatus] = useState("");
   const [username, setusername] = useState("");
-  const [user_wallet, setuser_wallet] = useState("");
+  // const [user_wallet, setuser_wallet] = useState("");
   const [showdashboard, setshowdashboard] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [deposit_amt, setdeposit_amt] = useState("");
@@ -29,7 +29,7 @@ function Dashboard() {
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const response = await fetch("http://192.168.1.4:5000/user/dashboard", {
+        const response = await fetch("http://localhost:5000/user/dashboard", {
           method: "GET",
           credentials: "include",
         });
@@ -39,7 +39,7 @@ function Dashboard() {
           setBalance(result.balance);
           setStatus(result.account_status);
           setusername(result.username);
-          setuser_wallet(result.user_wallet);
+          // setuser_wallet(result.user_wallet);
           settransactionlist(result.transaction_data);
         }
       } catch (error) {
@@ -54,7 +54,7 @@ function Dashboard() {
   async function AddBalance(event) {
     event.preventDefault();
     try {
-      const response = await fetch("http://192.168.1.4:5000/user/add_balance_route", {
+      const response = await fetch("http://localhost:5000/user/add_balance_route", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -62,7 +62,7 @@ function Dashboard() {
       });
       if (response.ok) {
         const result = await response.json();
-        setuser_wallet(result.user_wallet);
+        // setuser_wallet(result.user_wallet);
         setBalance(result.balance);
         setmessage("Balance added successfully!");
         setMessageType("success");
@@ -192,24 +192,24 @@ function Dashboard() {
                     </div>
                     <div className="db-mono" style={styles.heroBalance}>₹{money(Balance)}</div>
                     <div style={styles.heroSub}>Account · {maskedAccount}</div>
-                    <button
+                    {/* <button
                       className="db-add-btn"
                       style={styles.addBalBtn}
                       onClick={() => setShowModal(true)}
                     >
                       <Plus size={15} /> Add from wallet
-                    </button>
+                    </button> */}
                   </div>
                 </div>
 
-                {/* WALLET */}
+                {/* WALLET
                 <div className="db-side-card db-fade" style={{ ...styles.sideCard, animationDelay: "160ms" }}>
                   <div style={{ ...styles.sideIconBadge, background: "#EFEBFF", color: "#6D5BF0" }}>
                     <Wallet size={18} strokeWidth={2.2} />
                   </div>
                   <div style={styles.sideLabel}>Wallet balance</div>
                   <div className="db-mono" style={styles.sideValue}>₹{money(user_wallet)}</div>
-                </div>
+                </div> */}
 
                 {/* ACCOUNT TYPE */}
                 <div className="db-side-card db-fade" style={{ ...styles.sideCard, animationDelay: "220ms" }}>

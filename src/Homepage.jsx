@@ -16,7 +16,7 @@ function Homepage() {
     useEffect(() => {
         async function checkLoggedIn() {
             try {
-                const response = await fetch("http://192.168.1.4:5000/user/log_in/page",{
+                const response = await fetch("http://localhost:5000/user/log_in/page",{
                     method:"POST",
                     credentials:"include",
 
@@ -43,7 +43,7 @@ function Homepage() {
     async function submithandle(event) {
         event.preventDefault()
         try {
-            const response = await fetch("http://192.168.1.4:5000/user/sign_up/page", {
+            const response = await fetch("http://localhost:5000/user/sign_up/page", {
                 method: "POST",
                 headers: { "Content-type": "application/json"},
                 body: JSON.stringify({username, email, password})

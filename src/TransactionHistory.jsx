@@ -154,7 +154,7 @@ function TransactionHistory(){
     useEffect(() =>{
         async function SettingYearList(){
           try{
-            const response = await fetch("http://192.168.1.4:5000/user/transaction_datetime",{
+            const response = await fetch("http://localhost:5000/user/transaction_datetime",{
               method:"POST",
               headers:{'Content-Type':"application/json"},
               credentials:"include"
@@ -180,7 +180,7 @@ function TransactionHistory(){
       async function TransactionHistories(){
         try{
           if (type === 'view_transaction'){
-              const response = await fetch("http://192.168.1.4:5000/transaction_history",{
+              const response = await fetch("http://localhost:5000/transaction_history",{
               method:"POST",
               credentials:"include",
               headers:{'Content-Type':"application/json"},
@@ -209,7 +209,7 @@ function TransactionHistory(){
               setmessage("Please Find cateogry!")
               alert("Please Select Cateogry")
             }
-            const response = await fetch("http://192.168.1.4:5000/transaction_history",{
+            const response = await fetch("http://localhost:5000/transaction_history",{
             method:"POST",
             credentials:"include",
             headers:{'Content-Type':"application/json"},
@@ -237,7 +237,7 @@ function TransactionHistory(){
               setmessage("Please Select the Month!")
               alert("Please Select Month")
             }
-            const response = await fetch("http://192.168.1.4:5000/transaction_history",{
+            const response = await fetch("http://localhost:5000/transaction_history",{
             method:"POST",
             credentials:"include",
             headers:{'Content-Type':"application/json"},
@@ -269,7 +269,7 @@ function TransactionHistory(){
               setmessage("Please Find cateogry!")
               alert("Please Select Cateogry")
             }
-            const response = await fetch("http://192.168.1.4:5000/transaction_history",{
+            const response = await fetch("http://localhost:5000/transaction_history",{
             method:"POST",
             credentials:"include",
             headers:{'Content-Type':"application/json"},
@@ -301,7 +301,7 @@ function TransactionHistory(){
               alert("Please Select the year")
               return;
             }
-            const response = await fetch("http://192.168.1.4:5000/transaction_history",{
+            const response = await fetch("http://localhost:5000/transaction_history",{
             method:"POST",
             credentials:"include",
             headers:{'Content-Type':"application/json"},
@@ -339,7 +339,7 @@ function TransactionHistory(){
 
     const CATEGORY_OPTIONS = [
       { key: "Food_Beverages", label: "🍔 Food & Beverages" },
-      { key: "Investments",    label: "📈 Investments" },
+      { key: "Investments",    label: "📈 PocketMoney" },
       { key: "Games",          label: "🎮 Games & Entertainment" },
       { key: "Dairy",          label: "🥛 Dairy Products" },
       { key: "Skincare",       label: "🧴 Skincare Products" },

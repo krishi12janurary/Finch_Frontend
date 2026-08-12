@@ -78,7 +78,7 @@ function MainPage() {
   async function account_details_submit(event) {
     event.preventDefault();
     try {
-      const response = await fetch("http://192.168.1.4:5000/user/account_holder", {
+      const response = await fetch("http://localhost:5000/user/account_holder", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         credentials: "include",

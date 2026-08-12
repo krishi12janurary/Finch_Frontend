@@ -9,7 +9,7 @@ function CheckingEmailVerfied(props){
     useEffect(() =>{
         async function checkEmailVerification(){
             try{
-                const response = await fetch("http://192.168.1.4:5000/user/log_in/page",{
+                const response = await fetch("http://localhost:5000/user/log_in/page",{
                 method:"POST",
                 headers:{"Content-Type":"application/json"},
                 body:JSON.stringify({email})
