@@ -90,6 +90,8 @@ function Login(){
                                     placeholder="Enter your email"
                                     style={styles.input}
                                     className="finch-input"
+                                    autoComplete="username"
+                                    required
                                 />
                             </div>
 
@@ -104,6 +106,8 @@ function Login(){
                                     placeholder="Enter your password"
                                     style={styles.input}
                                     className="finch-input"
+                                    autoComplete="new-password"
+                                    required
                                 />
                             </div>
 

@@ -90,6 +90,33 @@ function Account() {
   const state = selectedcountry ? State.getStatesOfCountry(selectedcountry) : []
   const city = selectedstate ? City.getCitiesOfState(selectedcountry,selectedstate) : []//const city = selectedstate ? City.getCitiesOfState(selectedcountry, selectedstate) : []? so basically what's this line is doing as per country and state codes so buy or through selectstate we will get the state code than we will check the citiies with the statecodes and statecodes with their country codes due to which no wrong country name will appear here and that's why we don't want two variable to stre country and city it's just checked inlinked
 
+  useEffect(() =>{
+      async function  VerifyUserBasicCredentials(){
+        try{
+          const response = await fetch("http://localhost:5000/user/useradditional/info",{
+            method:"GET",
+            credentials:"include"
+          })
+          if(response.ok){
+            setmessage("User Form has been submitted successfully!")
+            setuserinfo(true)
+            setShowKyc(true)
+          }
+          else{
+            setmessage("Please Fill the User Credentials Form")
+            setuserinfo(false)
+          }
+
+        }
+        catch(error){
+          console.log(error)
+            setmessage(error)
+          }
+        }
+        VerifyUserBasicCredentials();
+    },[]);
+  
+
 
   useEffect(() => {
     const fetchAccountData = async () => {
@@ -135,7 +162,7 @@ function Account() {
 
     fetchAccountData();
   }, []);
-  
+    
 
     async function UserBasicCredentials(event){
       event.preventDefault();
@@ -240,17 +267,18 @@ function Account() {
                 <div style={formGrid}>
                   <div>
                     <label style={lbl}>Full Name</label>
-                    <input type='text' placeholder="Enter your FullName" style={inp} className="finch-input"/>
+                    <input type='text' placeholder="Enter your FullName" style={inp} className="finch-input" required/>
+
                   </div>
 
                   <div>
                     <label style={lbl}>Income</label>
-                    <input type="number" placeholder="Enter your Income" onChange={(event) => setincome(Number(event.target.value))} value={income} style={inp} className="finch-input"/>
+                    <input type="number" placeholder="Enter your Income" onChange={(event) => setincome(Number(event.target.value))} value={income} style={inp} className="finch-input" required/>
                   </div>
 
                   <div>
                     <label style={lbl}>Occupation</label>
-                    <input type="text" placeholder="Enter your Occupation" onChange={(event) => setoccupation(event.target.value)} value={occupation} style={inp} className="finch-input"/>
+                    <input type="text" placeholder="Enter your Occupation" onChange={(event) => setoccupation(event.target.value)} value={occupation} style={inp} className="finch-input" required/>
                   </div>
 
                   <div>
@@ -318,28 +346,28 @@ function Account() {
 
                   <div>
                     <label style={lbl}>Age</label>
-                    <input type="number" placeholder="Enter an Age" onChange={(event) => setage(Number(event.target.value))} value={age} style={inp} className="finch-input"/>
+                    <input type="number" placeholder="Enter an Age" onChange={(event) => setage(Number(event.target.value))} value={age} style={inp} className="finch-input" required/>
                   </div>
 
                   <div style={{ gridColumn: "1 / -1" }}>
                     <label style={lbl}> Current Address</label>
-                    <textarea placeholder="Enter your Address" onChange={(event) => setaddress(event.target.value)} value={address} style={{ ...inp, minHeight: 80, resize: "vertical" }} className="finch-input"></textarea>
+                    <textarea placeholder="Enter your Address" onChange={(event) => setaddress(event.target.value)} value={address} style={{ ...inp, minHeight: 80, resize: "vertical" }} className="finch-input" required></textarea>
                   </div>
 
                   <div>
                     <label style={lbl}>Pincode</label>
-                    <input type="number" placeholder="Enter your Pincode" onChange={(event) => setpincode(Number(event.target.value))} value={pincode} style={inp} className="finch-input"/>
+                    <input type="number" placeholder="Enter your Pincode" onChange={(event) => setpincode(Number(event.target.value))} value={pincode} style={inp} className="finch-input" required/>
                   </div>
 
                   <div>
                     <label style={lbl}>Gender</label>
                     <div style={radioRow}>
                       <label style={{ ...radioPill, ...(gender === "Male" ? radioPillActive : {}) }} className="finch-radio-pill">
-                        <input className="form-check-input" type="radio" name="radioDefault" id="radioDefault1" value={gender} onChange={() => setgender("Male")} style={radioInput}/>
+                        <input className="form-check-input" type="radio" name="radioDefault" id="radioDefault1" value={gender} onChange={() => setgender("Male")} style={radioInput} />
                         Male
                       </label>
                       <label style={{ ...radioPill, ...(gender === "Female" ? radioPillActive : {}) }} className="finch-radio-pill">
-                        <input className="form-check-input" type="radio" name="radioDefault" id="radioDefault2" value={gender} onChange={() => setgender("Female")} style={radioInput}/>
+                        <input className="form-check-input" type="radio" name="radioDefault" id="radioDefault2" value={gender} onChange={() => setgender("Female")} style={radioInput} />
                         Female
                       </label>
                     </div>
@@ -371,12 +399,12 @@ function Account() {
 
                       <div>
                         <label style={lbl}>Total Family Members</label>
-                        <input type="number" placeholder="Enter Total Family Members" onChange={(event) => settotal_family_members(Number(event.target.value))} value={total_family_members} style={inp} className="finch-input"/>
+                        <input type="number" placeholder="Enter Total Family Members" onChange={(event) => settotal_family_members(Number(event.target.value))} value={total_family_members} style={inp} className="finch-input" required/>
                       </div>
 
                       <div>
                         <label style={lbl}>Earning Members</label>
-                        <input type="number" placeholder="Enter Number of Earning Members" onChange={(event) => setearning_members(Number(event.target.value))} value={earning_members} style={inp} className="finch-input"/>
+                        <input type="number" placeholder="Enter Number of Earning Members" onChange={(event) => setearning_members(Number(event.target.value))} value={earning_members} style={inp} className="finch-input" required/>
                       </div>
 
                       {earning_members > 1 && (
@@ -388,6 +416,7 @@ function Account() {
                               <option value="father">Father</option>
                               <option value="mother">Mother</option>
                               <option value="wife">Wife</option>
+                              <option value="husband">Husband</option>
                             </select>
                             <label style={lbl}>{blood_relation} Occupation</label>
                             <input type="text" placeholder={`Enter ${blood_relation} Occupation`} onChange={(event) => setrelation_occupation(event.target.value)} value={relation_occupation} style={inp} className="finch-input"/>
@@ -405,6 +434,7 @@ function Account() {
                           <option value="father">Father</option>
                           <option value="mother">Mother</option>
                           <option value="wife">Wife</option>
+                          <option value="husband">Husband</option>
                         </select>
                       </div>
 
@@ -491,12 +521,17 @@ function Account() {
                   {/* LEFT — message + steps */}
                   <div style={{ ...glassCard, animation: "fadeUp .6s ease both" }}>
                     <div style={pillSoft}>Account Status</div>
-                    <h1 style={heroH1}>You don't hold an account</h1>
+                    <h1 style={heroH1}>You Don't hold an account</h1>
                     <p style={heroLede}>
                       Open your free Finch account in just a few minutes. Follow
                       these simple steps to get started with instant transfers,
                       smart insights, and a beautiful dashboard.
-                    </p>
+                    </p><br/><br/>
+                    <h5 style={heroLede}>Note: This is an Just dummy fintech app stimulator and the details and document are being used is fake and dummy documents 
+                      please, do not attach the real documents at all, use canva to create fake adhar and pan documents and no need to submitt face selfie
+                    </h5>
+                    <h6 style={heroLede}>Than you</h6>
+
 
                     
 

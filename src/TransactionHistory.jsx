@@ -1,5 +1,5 @@
 import {useEffect,useState} from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,PieChart, Pie, Cell, Legend } from "recharts";
 const COLORS = ["#c9277d", "#4FC3F7", "#34D399", "#5ef0ee", "#F87171", "#a068c8", "#7af8eb"];
 const KEYFRAMES = `
@@ -79,8 +79,9 @@ const s = {
 };
 
 // ── Reusable, read-only transaction row (pure render helper — no state, no fetch) ──
-function TxnRow({ type, amount, category, datetime, status, index }) {
+function TxnRow({ type, amount, category, datetime, status, index, stock_name,quantity }) {
   const isCredit = type === "credit";
+  const isInvestment = !!stock_name;//if stockname exsits than remember it as investment row is being shecduling
   return (
     <div
       style={{
@@ -95,30 +96,35 @@ function TxnRow({ type, amount, category, datetime, status, index }) {
       <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
         <div style={{
           width: "36px", height: "36px", borderRadius: "10px",
-          background: isCredit ? C.greenBg : C.redBg,
+          background: isInvestment ? C.purpleBg : (isCredit ? C.greenBg : C.redBg),
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: "15px", flexShrink: 0,
         }}>
-          {isCredit ? "↓" : "↑"}
+          {isInvestment ? "📈" : (isCredit ? "↓" : "↑")}
         </div>
         <div>
           <div style={{ fontSize: "13px", fontWeight: "600", color: C.gray800 }}>
-            {category || "—"}
+            {isInvestment ? `Invested in ${stock_name}` : (category || "—")}
           </div>
           <div style={{ fontSize: "11px", color: C.gray400, marginTop: "1px" }}>
-            {datetime} · {status}
+            {isInvestment
+              ? `${quantity} share${quantity === 1 ? "" : "s"} · ${datetime}`
+              : `${datetime} · ${status}`}
           </div>
         </div>
       </div>
       <div style={{
         fontSize: "14px", fontWeight: "700",
-        color: isCredit ? C.green : C.red, fontVariantNumeric: "tabular-nums",
+        color: isInvestment ? C.red : (isCredit ? C.green : C.red),
+        fontVariantNumeric: "tabular-nums",
       }}>
-        {isCredit ? "+" : "-"}₹{amount}
+        {isInvestment ? "-" : (isCredit ? "+" : "-")}₹{amount}
       </div>
     </div>
   );
 }
+
+
 
 function TransactionHistory(){
 
@@ -134,7 +140,7 @@ function TransactionHistory(){
     const [DateRecord,setDateRecord] = useState([])
     const [DateBool,setDateBool] = useState(false)
     const [debittotal,setdebittotal] = useState("")
-    // const [credittotal,setcredittotal] = useState("")
+    
     const [SelectMonth,setSelectMonth] = useState('')
     const [year,month] = SelectMonth.split("-")
     const [months,setmonths] = useState(false)
@@ -150,6 +156,7 @@ function TransactionHistory(){
     const [yearlypiedata,setyearlypiedata] = useState([])
     const [yearlylinedata,setyearlylinedata] = useState([])
     const [activeFilterPicker, setActiveFilterPicker] = useState(null); // UI-only: which picker is showing under "Filter by"
+    const navigate = useNavigate()
 
     useEffect(() =>{
         async function SettingYearList(){
@@ -339,12 +346,13 @@ function TransactionHistory(){
 
     const CATEGORY_OPTIONS = [
       { key: "Food_Beverages", label: "🍔 Food & Beverages" },
-      { key: "Investments",    label: "📈 PocketMoney" },
+      { key: "Investments",    label: "📈 Investments" },
       { key: "Games",          label: "🎮 Games & Entertainment" },
       { key: "Dairy",          label: "🥛 Dairy Products" },
       { key: "Skincare",       label: "🧴 Skincare Products" },
       { key: "Medical",        label: "💊 Medical & Medicines" },
       { key: "Stationary",     label: "✏️ Stationary & Xerox" },
+      
     ];
 
     return (
@@ -394,7 +402,15 @@ function TransactionHistory(){
               {activeFilterPicker === "category" && (
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   {CATEGORY_OPTIONS.map((c) => (
-                    <button
+                    c.label === 'Investments'?(
+                      <a
+                        key={c.key}
+                        style={s.btnSecondary}
+                        href ="/user_account_dashboard/SectorInvestment">
+                        {c.label}
+                      </a>
+                    ):(
+                      <button
                       key={c.key}
                       style={{
                         ...s.btnSecondary,
@@ -406,6 +422,8 @@ function TransactionHistory(){
                     >
                       {c.label}
                     </button>
+                    )
+                    
                   ))}
                 </div>
               )}
@@ -464,9 +482,17 @@ function TransactionHistory(){
                   datetime={items.datetime} status={items.status} />
               ))}
               {debits_records.map((item,index) => (
-                <TxnRow key={`d-${index}`} index={index} type="debit"
+                item.entry_type === 'transactions'?(
+                  <TxnRow key={`d-${index}`} index={index} type="debit"
                   amount={item.amount} category={item.category}
                   datetime={item.datetime} status={item.status} />
+                ):(
+                  <TxnRow key={`d-${index}`} index={index} 
+                  stock_name={item.stock_name}
+                  amount={item.amount} quantity={item.quantity}
+                  datetime={item.timestamp}  />
+                )
+                
               ))}
             </div>
           )}
@@ -480,6 +506,7 @@ function TransactionHistory(){
                   </p>
                 ) : (
                   category_records.map((records,index) => (
+
                     <TxnRow key={index} index={index} type={records.transaction_type}
                       amount={records.amount} category={records.category}
                       datetime={records.date} status={records.status} />
@@ -505,9 +532,16 @@ function TransactionHistory(){
                       </p>
                     ) : (
                       DateRecord.map((x,index) => (
-                        <TxnRow key={index} index={index} type={x.transaction_type}
+                        x.entry_type === 'transactions'?(
+                          <TxnRow key={index} index={index} type={x.transaction_type}
                           amount={x.amount} category={x.category}
                           datetime={x.timestamp} status={x.status} />
+                        ):(
+                          <TxnRow key={index} index={index}  stock_name={x.stock_name} 
+                          amount={x.amount} quantity={x.quantity}
+                          datetime={x.timestamp}  />
+                        )
+                        
                       ))
                     )}
                   </div>
@@ -531,9 +565,17 @@ function TransactionHistory(){
         </p>
       ) : (
         monthly_record.map((i,index) => (
-          <TxnRow key={index} index={index} type={i.transaction_type}
+          i.entry_type === 'transactions'?(
+            <TxnRow key={index} index={index} type={i.transaction_type}
             amount={i.amount} category={i.category}
             datetime={i.timestamp} status={i.status} />
+
+          ):(
+            <TxnRow key={index} index={index} stock_name={i.stock_name}
+            amount={i.amount} quantity={i.quantity}
+            datetime={i.timestamp}/>
+          )
+          
         ))
       )}
     </div>
@@ -599,9 +641,16 @@ function TransactionHistory(){
                     </p>
                   ) : (
                     showyeardata.map((i,index) => (
-                      <TxnRow key={index} index={index} type={i.transaction_type}
+                      i.entry_type === 'transactions'?(
+                        <TxnRow key={index} index={index} type={i.transaction_type}
                         amount={i.amount} category={i.category}
                         datetime={i.date} status={i.status} />
+                      ):(
+                        <TxnRow key={index} index={index} stock_name={i.stock_name} 
+                        amount={i.amount} quantity={i.quantity}
+                        datetime={i.timestamp}  />
+                      )
+                      
                     ))
                   )}
                 </div>

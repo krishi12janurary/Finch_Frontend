@@ -420,6 +420,7 @@ function Profile(){
     const [Status,setStatus] = useState("")
     const [count,setcount] = useState(0)
     const [notification,setnotification] = useState(false)
+    const [showQrModal, setShowQrModal] = useState(false);
     
 
     useEffect(() =>{
@@ -524,6 +525,24 @@ function Profile(){
 
     return(
         <>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "0 20px" }}>
+
+              <div style={{ textAlign: "center", marginBottom: "32px" }}>
+                <div
+                  onClick={() => setShowQrModal(true)}
+                  style={{ background: "white", padding: "20px", borderRadius: "16px", display: "inline-block", boxShadow: "0 1px 3px rgba(0,0,0,0.08)", cursor: "pointer" }}
+                >
+                  <QRCode value={JSON.stringify({ account_num: AccountNum, username: username })} size={180} />
+                </div>
+                <p style={{ fontSize: "22px", fontWeight: "700", margin: "16px 0 4px", color: C.gray800 }}>
+                  {username}
+                </p>
+                <p style={{ fontSize: "13px", color: C.gray400, margin: 0 }}>
+                  Tap QR to enlarge
+                </p>
+              </div>
+
+
             {showprofile && (
           <>
             <div style={{ ...s.pageHeader, ...s.pageEnter }}>
@@ -632,9 +651,43 @@ function Profile(){
             </div>
             )}
 
-            <h1>{username}</h1>
-            <div style={{ background: 'white', padding: '16px', display: 'inline-block' }}>
-              <QRCode value={JSON.stringify({account_num:AccountNum, username:username})} size={200}/>{/*okay this json.stringify we use to convert js object into simple text so qr code can easily write it*/}
+            
+              {showQrModal && (
+                <div
+                  style={{
+                    position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)",
+                    display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2000,
+                    animation: "fadeIn 0.2s ease both"
+                  }}
+                  onClick={() => setShowQrModal(false)}
+                >
+                  <button
+                    onClick={() => setShowQrModal(false)}
+                    aria-label="Close"
+                    style={{ position: "absolute", top: "24px", right: "24px", width: "40px", height: "40px", borderRadius: "50%", background: "rgba(255,255,255,0.15)", border: "none", color: "white", fontSize: "20px", cursor: "pointer" }}
+                  >
+                    ✕
+                  </button>
+                  <button
+                    onClick={() => setShowQrModal(false)}
+                    aria-label="Back"
+                    style={{ position: "absolute", top: "24px", left: "24px", width: "40px", height: "40px", borderRadius: "50%", background: "rgba(255,255,255,0.15)", border: "none", color: "white", fontSize: "20px", cursor: "pointer" }}
+                  >
+                    ←
+                  </button>
+
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ background: "white", padding: "32px", borderRadius: "20px", textAlign: "center", animation: "scaleIn 0.3s cubic-bezier(0.22,1,0.36,1) both" }}
+                  >
+                    <QRCode value={JSON.stringify({ account_num: AccountNum, username: username })} size={260} />
+                    <p style={{ fontSize: "16px", fontWeight: "700", color: C.gray800, margin: "16px 0 0" }}>
+                      {username}
+                    </p>
+                  </div>
+                </div>
+              )}
+
             </div>
         
         </>

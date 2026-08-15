@@ -13,31 +13,31 @@ function Homepage() {
     const [error, seterror] = useState("")
     const navigate = useNavigate();
 
-    useEffect(() => {
-        async function checkLoggedIn() {
-            try {
-                const response = await fetch("http://localhost:5000/user/log_in/page",{
-                    method:"POST",
-                    credentials:"include",
+    // useEffect(() => {
+    //     async function checkLoggedIn() {
+    //         try {
+    //             const response = await fetch("http://localhost:5000/user/log_in/page",{
+    //                 method:"POST",
+    //                 credentials:"include",
 
-                })
-                if(response.ok){
-                    setmessage("You're already signed in")
-                    navigate("/AccessDashboard")
+    //             })
+    //             if(response.ok){
+    //                 setmessage("You're already signed in")
+    //                 navigate("/AccessDashboard")
 
-                }
-                else{
-                    setmessage("You're not Logged in, please Login In")
-                    navigate("/Login")
-                }
-            }
-            catch (error) {
-                console.log("Error", error)
-            }
-        }
-        checkLoggedIn();
+    //             }
+    //             else{
+    //                 setmessage("You're not Logged in, please Login In")
+    //                 navigate("/Login")
+    //             }
+    //         }
+    //         catch (error) {
+    //             console.log("Error", error)
+    //         }
+    //     }
+    //     checkLoggedIn();
 
-    },[])
+    // },[])
 
 
     async function submithandle(event) {
@@ -131,6 +131,8 @@ function Homepage() {
                                 onChange={(event) => setusername(event.target.value)}
                                 placeholder="Enter your name"
                                 style={styles.input}
+                                autoComplete="off"
+                                required
                             />
                         </div>
 
@@ -144,6 +146,8 @@ function Homepage() {
                                 onChange={(event) => setpassword(event.target.value)}
                                 placeholder="Enter your password"
                                 style={styles.input}
+                                autoComplete="new-password"
+                                required
                             />
                         </div>
 
@@ -157,6 +161,8 @@ function Homepage() {
                                 onChange={(event) => setemail(event.target.value)}
                                 placeholder="Enter your Email"
                                 style={styles.input}
+                                autoComplete="off"
+                                required
                             />
                         </div>
 
