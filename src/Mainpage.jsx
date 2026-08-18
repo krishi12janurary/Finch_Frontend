@@ -17,6 +17,14 @@ function StyleTag() {
         from { opacity: 0; transform: translateY(24px); }
         to   { opacity: 1; transform: translateY(0); }
       }
+      @keyframes modalPop {
+        from { opacity: 0; transform: scale(0.92) translateY(10px); }
+        to   { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      @keyframes overlayFade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
       .finch-card {
         background: rgba(255,255,255,0.6);
         backdrop-filter: blur(18px);
@@ -53,6 +61,7 @@ function StyleTag() {
         box-shadow: 0 10px 24px -8px rgba(99,102,241,0.5);
       }
       .finch-btn:hover { transform: translateY(-1px); }
+      .finch-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
       .feature-pill {
         display: flex; align-items: center; gap: 10px;
         padding: 10px 14px;
@@ -68,32 +77,29 @@ function StyleTag() {
 
 function MainPage() {
   const [message, setmessage] = useState("");
-  
   const [app_password, setapp_password] = useState("");
-  const navigate = useNavigate()
-
+  const [confirm_password, setconfirm_password] = useState("");
+  const [modal, setmodal] = useState(true);
+  const [userinfo, setuserinfo] = useState(true); // was referenced but never declared
+  const [modalMessage, setModalMessage] = useState("");
+  const [modalSuccess, setModalSuccess] = useState(false);
+  const navigate = useNavigate();
 
   
-
   async function account_details_submit(event) {
     event.preventDefault();
     try {
       const response = await fetch("http://localhost:5000/user/account_holder", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ app_password })
       });
-      if (response.status === 200)
-       {
+      if (response.status === 200) {
         const result = await response.json();
         setmessage("Account Founded");
-        navigate("/user_account_dashboard")
-       }
-      
-
-      
-      else {
+        navigate("/user_account_dashboard");
+      } else {
         setmessage("Account Not Found!");
       }
     } catch (error) {
@@ -102,6 +108,75 @@ function MainPage() {
     }
   }
 
+  useEffect(() =>{
+    async function AlreadyCreatedApp(){
+      setModalMessage("");
+      try{
+          const response = await fetch("http://localhost:5000/user/create_password/mainpage",{
+            method:"GET",
+            credentials:"include"
+          })
+        if (response.ok){
+          setmodal(false)
+          setmessage("Password Already Created, Please enter the password before login into your dashboard!")
+        }
+
+      }
+      catch(error){
+        setmessage("error",error)
+        
+
+      }
+    }
+    AlreadyCreatedApp();
+
+  },[])
+  async function CreateAppPassword(event) {
+    event.preventDefault();
+    setModalMessage("");
+
+    if (!app_password || !confirm_password) {
+      setModalMessage("Please fill both fields.");
+      return;
+    }
+
+    if (app_password !== confirm_password) {
+      setModalMessage("Passwords do not match.");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:5000/user/create_password/mainpage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ app_password })
+      });
+
+      if (response.ok) {
+        setModalMessage("Password created successfully!");
+        setModalSuccess(true);
+        setapp_password("");
+        setconfirm_password("");
+
+        // give the user a moment to see the success message, then close modal
+        setTimeout(() => {
+          setmodal(false);
+          setModalMessage("");
+          setModalSuccess(false);
+        }, 1500);
+      } else {
+        setModalMessage("Cannot Create Password!");
+        setModalSuccess(false);
+      }
+    } catch (error) {
+      console.log("Error", error);
+      setModalMessage("Something went wrong. Please try again.");
+      setModalSuccess(false);
+    }
+  }
+
+ 
   return (
     <>
       <StyleTag />
@@ -139,8 +214,6 @@ function MainPage() {
               {message && <div style={styles.infoBox}>{message}</div>}
 
               <form onSubmit={account_details_submit} style={{ display: "grid", gap: 14 }}>
-                
-
                 <div>
                   <label style={styles.label}>Enter your Password</label>
                   <input
@@ -163,6 +236,60 @@ function MainPage() {
           </div>
         </div>
       </div>
+
+      {/* ── Create App Password Modal ── */}
+      {modal && (
+        <div style={styles.overlay}>
+          <div className="finch-card" style={styles.modalBox}>
+            <h2 style={styles.formTitle}>Create Your App Password</h2>
+            <p style={styles.formSub}>
+              This is your first time here — set a password to secure your account.
+            </p>
+
+            {modalMessage && (
+              <div style={{
+                ...styles.infoBox,
+                background: modalSuccess ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.1)",
+                color: modalSuccess ? "#047857" : "#b91c1c",
+              }}>
+                {modalMessage}
+              </div>
+            )}
+
+            <form onSubmit={CreateAppPassword} style={{ display: "grid", gap: 14 }}>
+              <div>
+                <label style={styles.label}>Create Password</label>
+                <input
+                  type="password"
+                  className="finch-input"
+                  placeholder="Enter a new password"
+                  value={app_password}
+                  onChange={(event) => setapp_password(event.target.value)}
+                  required
+                />
+              </div>
+
+              <div>
+                <label style={styles.label}>Confirm Password</label>
+                <input
+                  type="password"
+                  className="finch-input"
+                  placeholder="Re-enter your password"
+                  value={confirm_password}
+                  onChange={(event) => setconfirm_password(event.target.value)}
+                  required
+                />
+              </div>
+
+              <button type="submit" className="finch-btn" disabled={modalSuccess} onClick={(event) => CreateAppPassword(event)}>
+                CREATE
+              </button>
+              {modalSuccess ? "✅ Password Created" : "Create Password"}
+  
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }
@@ -234,6 +361,26 @@ const styles = {
     textDecoration: "none", marginTop: 4,
   },
   linkAccent: { color: "#6366f1", fontWeight: 600 },
+
+  overlay: {
+    position: "fixed",
+    top: 0, left: 0, right: 0, bottom: 0,
+    background: "rgba(30, 20, 60, 0.45)",
+    backdropFilter: "blur(4px)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 999,
+    animation: "overlayFade 0.2s ease-out both",
+  },
+  modalBox: {
+    width: "100%",
+    maxWidth: 420,
+    borderRadius: 24,
+    padding: 32,
+    margin: "0 20px",
+    animation: "modalPop 0.25s ease-out both",
+  },
 };
 
 export default MainPage;

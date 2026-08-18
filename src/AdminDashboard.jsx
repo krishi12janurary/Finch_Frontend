@@ -28,7 +28,9 @@ function AdminRoute(){
                     if (response.ok){
                         const result = await response.json()
                         setmessage("KYC verified")
-                        setapproved2(false)
+                        
+
+                        
                     }
     
                     else{
@@ -42,7 +44,39 @@ function AdminRoute(){
                 }
         }
     
+        async function EmailSending(kyc_id){
             
+            try{
+                const response = await fetch(`http://localhost:5000/user/kyc_verfying/${kyc_id}`,{
+                    method:"GET",
+                    // headers:{"Content-Type":"application/json"},
+                    credentials:"include"
+                       
+                        
+                    })
+                    
+                    if (response.ok){
+                        const result = await response.json()
+                        setmessage("EMail Send successfully!")
+                        setapproved2(false)
+
+                        
+                    }
+    
+                    else{
+                        const error = await response.json()
+                        alert("Error",error)
+                        setmessage("Email cannot sent")
+                    }
+    
+    
+                }  
+                catch(error){
+                    setmessage("Error",error)
+                }
+        }
+    
+        
         async function kyc_pending_list(){
             
                 try{
@@ -187,7 +221,7 @@ function AdminRoute(){
                                     
                                     <td className="table-info">{kyc.kyc_status? "True": "False"}</td>{/*why writing this way becuase react treat boolean values , null as undefined values so writing delibrately tells if it's true write true else false so let's say backend sends true that means condition hold value and it execute the true part as index or first part if backend sends false that means there is no vlaue than it execute the else part. */}
                                     <td className="table-success">{kyc.kyc_pending}</td>
-                                    <td className="table-success"><button onClick={() =>KycVerified(kyc.kyc_id)} className="btn btn-outline-success">Ask Bank</button></td>
+                                    <td className="table-success"><button onClick={() =>KycVerified(kyc.kyc_id)} className="btn btn-outline-success" disabled={!approved2}>Ask Bank</button></td>
                                     
 
                                 </tr>
@@ -217,7 +251,7 @@ function AdminRoute(){
                                     
                                     <td className="table-info">{kyc_in.kyc_status? "True": "False"}</td>{/*why writing this way becuase react treat boolean values , null as undefined values so writing delibrately tells if it's true write true else false so let's say backend sends true that means condition hold value and it execute the true part as index or first part if backend sends false that means there is no vlaue than it execute the else part. */}
                                     <td className="table-success">{kyc_in.kyc_approved}</td>
-                                    <td className="table-success"><button onClick={() =>KycVerified(kyc_in.kyc_id)} className="btn btn-outline-success" disabled={!approved2}>Sent Email</button></td>
+                                    <td className="table-success"><button onClick={() =>EmailSending(kyc_in.kyc_id)} className="btn btn-outline-success" disabled={!approved2}>Sent Email</button></td>
 
                                     
 
